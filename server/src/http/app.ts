@@ -252,12 +252,14 @@ export function createApp(deps: AppDeps): Express {
         enemyHp: enemyHp(entry.session.state, entry.session.world),
         meta: result.meta,
       });
-    } catch {
+    } catch (err) {
+      console.error(`[turn ${gameId}] game master call failed:`, err);
       sendErr(res, 502, "The game master is unavailable, try again.");
     } finally {
       entry.busy = false;
     }
   });
+  
 
   app.post(
     "/api/games/:id/voice",
